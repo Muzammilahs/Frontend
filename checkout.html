@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout - JK Pipe Industries</title>
+<style>
+.navbar{position:fixed;top:0;left:0;right:0;background:#0b5d3b;color:white;display:flex;justify-content:space-between;align-items:center;padding:14px 30px;z-index:1000;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+.navbar-brand{font-size:20px;font-weight:bold;text-decoration:none;color:white}
+.navbar-nav{display:flex;gap:24px;align-items:center}
+.navbar-nav a{color:white;text-decoration:none;font-size:14px}
+.btn-nav{background:white;color:#0b5d3b;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600;text-decoration:none;display:inline-block}
+body{font-family:Segoe UI, Arial, sans-serif; margin:0; background:linear-gradient(135deg, #f0f4f8 0%, #e8f1f6 100%);padding:12px;margin-top:60px}
+.container{max-width:900px;margin:40px auto;padding:30px;background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,0.1)}
+.header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;border-bottom:2px solid #f0f0f0;padding-bottom:16px}
+.header h2{margin:0;color:#0b5d3b;font-size:28px}
+.header-info{display:flex;gap:16px;align-items:center}
+#userEmail{color:#666;font-size:14px}
+#roleTag{background:#0b5d3b;color:#fff;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600}
+.items{margin-top:18px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#f9fafb;border-radius:8px;margin-bottom:8px;border-left:4px solid #0b5d3b}
+.total{font-weight:700;font-size:20px;margin-top:18px;text-align:right;color:#0b5d3b;padding-top:12px;border-top:2px solid #f0f0f0}
+.pay-form{margin-top:28px;border-top:2px solid #f0f0f0;padding-top:20px}
+.pay-form h3{color:#0b5d3b;margin:0 0 16px 0}
+input, textarea{width:100%;padding:11px;margin:8px 0;border-radius:8px;border:1px solid #ddd;font-family:inherit;font-size:14px}
+button{background:linear-gradient(135deg, #0b5d3b, #15803d);color:#fff;padding:14px 16px;border:none;border-radius:10px;cursor:pointer;font-weight:600;width:100%;margin-top:8px;transition:all 0.3s ease;position:relative;overflow:hidden}
+button::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:left 0.5s}
+button:hover{background:linear-gradient(135deg, #15803d, #0b5d3b);transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,93,59,0.35)}
+button:hover::before{left:100%}
+button[disabled]{opacity:0.5;cursor:not-allowed}
+.notice{background:#ecfdf5;padding:12px;border-left:4px solid #10b981;margin-bottom:16px;border-radius:6px;color:#065f46;font-size:14px}
+.login-link{color:#0b5d3b;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<nav class="navbar">
+    <a href="JKIndustriesHomePG.html" class="navbar-brand">JK Pipe Industries</a>
+    <div class="navbar-nav">
+      <a href="JKIndustriesHomePG.html">Home</a>
+      <a href="Products.html">Products</a>
+      <a href="#" class="btn-nav" onclick="logout(event)">Logout</a>
+    </div>
+</nav>
+<div class="container">
+  <div class="header">
+    <h2>Your Cart</h2>
+    <div class="header-info">
+      <div id="userEmail"></div>
+      <span id="roleTag"></span>
+    </div>
+  </div>
+
+  <div id="authNotice" class="notice" style="display:none">
+    You must be logged in to complete an order. <a class="login-link" href="login_individual.html?next=checkout.html">Login</a> or <a class="login-link" href="RegisterPage.html">Register</a>
+  </div>
+
+  <div id="cartArea">
+    <div id="items" class="items"></div>
+    <div id="total" class="total"></div>
+
+    <div class="pay-form">
+      <h3>Payment (Demo)</h3>
+      <form id="paymentForm">
+        <label>Cardholder Name</label>
+        <input type="text" id="cardName" required>
+        <label>Card Number</label>
+        <input type="text" id="cardNumber" placeholder="4111 1111 1111 1111" required>
+        <div style="display:flex;gap:8px">
+          <div style="flex:1"><label>Expiry</label><input id="expiry" placeholder="MM/YY" required></div>
+          <div style="width:120px"><label>CVC</label><input id="cvc" required></div>
+        </div>
+        <button type="submit">Pay Now</button>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function isLoggedIn(){ return localStorage.getItem('jk_logged_in') === '1'; }
+function loadCart(){ return JSON.parse(localStorage.getItem('jk_cart')||'[]'); }
+
+function render(){
+  var logged = isLoggedIn();
+  document.getElementById('authNotice').style.display = logged? 'none' : 'block';
+  document.getElementById('userEmail').textContent = 'Email: ' + (localStorage.getItem('jk_user_email')||'');
+  var role = localStorage.getItem('jk_user_role') || 'individual';
+  document.getElementById('roleTag').textContent = role === 'dealer' ? 'DEALER' : 'INDIVIDUAL';
+  
+  var items = loadCart();
+  var itemsEl = document.getElementById('items'); itemsEl.innerHTML = '';
+  var total = 0;
+  if (!items.length) itemsEl.innerHTML = '<p style="color:#999">Your cart is empty.</p>';
+  items.forEach(function(it, idx){
+    var basePrice = parseFloat(it.price)||0;
+    var dealerPrice = parseFloat(it.dealerPrice)||basePrice;
+    var displayPrice = (role === 'dealer') ? dealerPrice : basePrice;
+    total += displayPrice * (it.qty||1);
+    var div = document.createElement('div'); div.className='item';
+    div.innerHTML = '<div><strong>'+(it.title||'Item')+'</strong> <small style="color:#999">x'+(it.qty||1)+'</small></div><div style="display:flex;gap:10px;align-items:center"><span style="font-weight:600">$'+ (displayPrice?displayPrice.toFixed(2):'0.00') +'</span><button data-idx="'+idx+'" style="padding:6px 12px;background:#f0f0f0;border:none;border-radius:4px;cursor:pointer;color:#333;font-size:12px">Remove</button></div>';
+    itemsEl.appendChild(div);
+  });
+  document.getElementById('total').textContent = 'Total: $'+total.toFixed(2);
+
+  // remove handlers
+  itemsEl.querySelectorAll('button[data-idx]').forEach(function(b){ b.addEventListener('click', function(){
+    var i = parseInt(this.dataset.idx); items.splice(i,1); localStorage.setItem('jk_cart', JSON.stringify(items)); render();
+  }); });
+
+  // disable payment if not logged or cart empty
+  document.getElementById('paymentForm').querySelector('button[type="submit"]').disabled = !logged || !items.length;
+}
+
+// payment handler (demo)
+document.getElementById('paymentForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  if (!isLoggedIn()){ alert('You must be logged in to pay.'); location.href='login_individual.html?next=checkout.html'; return; }
+  var items = loadCart();
+  if (!items.length){ alert('Cart empty'); return; }
+  var role = localStorage.getItem('jk_user_role')||'individual';
+  var email = localStorage.getItem('jk_user_email')||'unknown@email.com';
+  
+  // Calculate total
+  var total = 0;
+  items.forEach(function(it){
+    var basePrice = parseFloat(it.price)||0;
+    var dealerPrice = parseFloat(it.dealerPrice)||basePrice;
+    var displayPrice = (role === 'dealer') ? dealerPrice : basePrice;
+    total += displayPrice * (it.qty||1);
+  });
+  
+  // Store order for admin approval
+  var orders = JSON.parse(localStorage.getItem('jk_orders') || '[]');
+  var order = {
+    email: email,
+    role: role,
+    items: items,
+    total: total,
+    status: 'pending',
+    date: new Date().toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'})
+  };
+  orders.push(order);
+  localStorage.setItem('jk_orders', JSON.stringify(orders));
+  
+  alert('Payment processed (demo)! Order confirmation: ' + role.toUpperCase() + ' account.\nAdmin will review and approve your order shortly.\nOrder Total: $' + total.toFixed(2));
+  localStorage.removeItem('jk_cart');
+  location.href = 'Products.html';
+});
+
+render();
+
+function logout(e) {
+    e.preventDefault();
+    localStorage.removeItem('jk_logged_in');
+    localStorage.removeItem('jk_user_email');
+    localStorage.removeItem('jk_user_role');
+    localStorage.removeItem('jk_cart');
+    location.href = 'JKIndustriesHomePG.html';
+}
+</script>
+</body>
+</html>

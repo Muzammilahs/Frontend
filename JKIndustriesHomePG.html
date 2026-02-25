@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JK Pipe Industries</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY - Fixed height, no scroll */
+html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6")
+                no-repeat center center/cover;
+    color: #333;
+}
+
+/* MAIN CONTAINER - Fixed viewport */
+.floating-container {
+    position: fixed;
+    inset: 2vh 2%;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* HEADER */
+.container-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #0b5d3b;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.header-left {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.header-nav {
+    display: flex;
+    gap: 25px;
+}
+
+.header-nav a {
+    color: #fff;
+    text-decoration: none;
+    position: relative;
+    font-size: 14px;
+    transition: opacity 0.3s;
+}
+
+.header-nav a:hover {
+    opacity: 0.8;
+}
+
+.header-right {
+    display: flex;
+    gap: 10px;
+}
+
+.header-right a {
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid #fff;
+    color: #fff;
+    font-size: 13px;
+    transition: all 0.3s;
+}
+
+.header-right a:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.header-right a.primary {
+    background: #fff;
+    color: #0b5d3b;
+}
+
+.header-right a.primary:hover {
+    background: #f0f0f0;
+}
+
+/* MAIN CONTENT - Scrollable if needed */
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Smooth scroll */
+.main-content {
+    scroll-behavior: smooth;
+}
+
+/* HERO */
+.hero {
+    padding: 30px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #0b5d3b, #1a8c5a);
+    color: #fff;
+}
+
+.hero h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.hero p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* SECTIONS */
+.section {
+    padding: 25px 30px;
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #0b5d3b;
+}
+
+/* PRODUCT GRID - Compact */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.product-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+}
+
+.product-card div {
+    padding: 12px;
+}
+
+.product-card h3 {
+    font-size: 14px;
+    color: #0b5d3b;
+    margin-bottom: 4px;
+}
+
+.product-card p {
+    font-size: 11px;
+    color: #666;
+}
+
+/* HDPE PREMIUM SECTION */
+.hdpe-premium {
+    padding: 25px 30px;
+    background: linear-gradient(135deg, #1a3a4a, #2c5364);
+    color: white;
+}
+
+.hdpe-premium .title {
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.hdpe-premium .subtitle {
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+/* Usage Cards */
+.usage-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.usage-card {
+    background: rgba(255,255,255,0.1);
+    padding: 12px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    transition: background 0.3s;
+}
+
+.usage-card:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+.usage-card h4 {
+    color: #00d4ff;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.usage-card p {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+/* FORM SECTION */
+.form-section {
+    background: rgba(255,255,255,0.08);
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.form-section h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: #00d4ff;
+}
+
+.form-section form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.form-section input, 
+.form-section textarea {
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    font-size: 12px;
+}
+
+.form-section input:focus,
+.form-section textarea:focus {
+    outline: 2px solid #00d4ff;
+}
+
+.form-section textarea {
+    grid-column: span 2;
+    resize: none;
+}
+
+.form-section button {
+    grid-column: span 2;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    background: #00d4ff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.form-section button:hover {
+    background: #00b8e6;
+}
+
+/* ABOUT & CONTACT */
+.about-contact {
+    padding: 20px 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    background: #fff;
+}
+
+.about-contact .col {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.about-contact h3 {
+    font-size: 14px;
+    color: #0b5d3b;
+    margin-bottom: 10px;
+}
+
+.about-contact p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #555;
+}
+
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 10px 0;
+    font-size: 12px;
+}
+
+.contact-list li {
+    margin-bottom: 5px;
+    color: #555;
+}
+
+/* FOOTER */
+.footer {
+    background: #0b5d3b;
+    color: #fff;
+    text-align: center;
+    padding: 12px;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .about-contact {
+        grid-template-columns: 1fr;
+    }
+    
+    .header-nav {
+        display: none;
+    }
+    
+    .floating-container {
+        inset: 0;
+        border-radius: 0;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="floating-container">
+
+<!-- HEADER -->
+<div class="container-header">
+    <div class="header-left">JK Pipe Industries</div>
+    <nav class="header-nav">
+      <a href="#">Home</a>
+      <a href="Products.html">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-right">
+      <a href="login_individual.html">Login</a>
+      <a href="RegisterPage.html" class="primary">Register</a>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Premium HDPE Piping Solutions</h1>
+    <p>Engineered for Strength. Built for Performance.</p>
+</section>
+
+<!-- PRODUCTS PREVIEW -->
+<section class="section">
+    <h2 class="section-title">Our Products</h2>
+    <div class="product-grid">
+        <a class="product-card" href="Products.html">
+          <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=400" loading="lazy" alt="HDPE Pipes">
+          <div>
+            <h3>HDPE Pipes</h3>
+            <p>Durable & corrosion-resistant</p>
+          </div>
+        </a>
+
+        <a class="product-card" href="Products.html">
+          <img src="https://images.unsplash.com/photo-1590650153855-d9e808231d41?w=400" loading="lazy" alt="Irrigation">
+          <div>
+            <h3>Irrigation Systems</h3>
+            <p>Efficient water management</p>
+          </div>
+        </a>
+
+        <a class="product-card" href="Products.html">
+          <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=400" loading="lazy" alt="Fittings">
+          <div>
+            <h3>Pipe Fittings</h3>
+            <p>Precision accessories</p>
+          </div>
+        </a>
+    </div>
+</section>
+
+<!-- HDPE USES -->
+<section class="hdpe-premium">
+    <h2 class="title">Where It's Used</h2>
+    <p class="subtitle">Versatile solutions across industries</p>
+    
+    <div class="usage-grid">
+        <div class="usage-card">
+            <h4>Water Supply</h4>
+            <p>Leak-proof pipes for potable water systems</p>
+        </div>
+        <div class="usage-card">
+            <h4>Agriculture</h4>
+            <p>UV-resistant pipes for irrigation</p>
+        </div>
+        <div class="usage-card">
+            <h4>Drainage</h4>
+            <p>Heavy-duty underground solutions</p>
+        </div>
+        <div class="usage-card">
+            <h4>Infrastructure</h4>
+            <p>DWC pipes for projects</p>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h3>Request a Quote</h3>
+        <form onsubmit="submitQuote(event)">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message / Required Product" rows="2"></textarea>
+            <button type="submit">Submit Inquiry</button>
+        </form>
+    </div>
+</section>
+
+<!-- ABOUT & CONTACT -->
+<section class="about-contact" id="about">
+  <div class="col" id="contact">
+    <h3>About JK Pipe Industries</h3>
+    <p>Manufacturers of high-quality HDPE pipes for water supply, irrigation, drainage, and industrial applications. Prioritizing durability and customer satisfaction since 2005.</p>
+  </div>
+  <div class="col">
+    <h3>Contact Us</h3>
+    <ul class="contact-list">
+      <li><strong>Phone:</strong> +1 234 567 890</li>
+      <li><strong>Email:</strong> info@jkpipe.example</li>
+      <li><strong>Address:</strong> 123 Industrial Ave</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 JK Pipe Industries | All Rights Reserved
+</div>
+
+</div>
+
+<script>
+function submitQuote(e) {
+    e.preventDefault();
+    alert('Thank you for your inquiry! We will contact you soon.');
+    e.target.reset();
+}
+</script>
+
+</body>
+</html>

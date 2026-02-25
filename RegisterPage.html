@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register | JK Pipe Industries</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#f1f3f6;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    height:70px;
+    background:#0b5d3b;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 40px;
+}
+
+.nav-left{
+    font-size:20px;
+    font-weight:700;
+}
+
+.nav-center{
+    display:flex;
+    gap:30px;
+}
+
+.nav-center a{
+    color:#fff;
+    text-decoration:none;
+    font-size:14px;
+    position:relative;
+}
+
+.nav-center a.active::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:2px;
+    background:#fff;
+    left:0;
+    bottom:-6px;
+}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.nav-btn{
+    padding:6px 16px;
+    border-radius:6px;
+    border:none;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.login-btn{
+    background:#fff;
+    color:#0b5d3b;
+}
+
+.register-btn-nav{
+    background:#e6f4ed;
+    color:#0b5d3b;
+}
+
+.profile{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:url("https://i.pravatar.cc/100") center/cover no-repeat;
+    border:2px solid #fff;
+}
+
+/* ================= PAGE WRAPPER ================= */
+.page{
+    height:calc(100vh - 70px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ================= CARD ================= */
+.register-card{
+    width:900px;
+    height:520px;
+    background:#fff;
+    display:flex;
+    box-shadow:0 20px 60px rgba(0,0,0,0.2);
+    border-radius:12px;
+    overflow:hidden;
+}
+
+/* LEFT PANEL */
+.register-left{
+    width:40%;
+    background:linear-gradient(135deg,#0b5d3b,#0f7c50);
+    color:#fff;
+    padding:40px 30px;
+    display:flex;
+    flex-direction:column;
+}
+
+.left-content{
+    display:flex;
+    flex-direction:column;
+    height:100%;
+}
+
+.register-left h2{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.register-left p{
+    font-size:14px;
+    opacity:0.95;
+}
+
+/* IMAGE */
+.left-image{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:20px;
+}
+
+.left-image img{
+    width:100%;
+    max-width:280px;
+    height:auto;
+    object-fit:contain;
+    border-radius:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.35);
+}
+
+/* RIGHT PANEL */
+.register-right{
+    width:60%;
+    padding:40px;
+    overflow-y:auto;
+}
+
+/* SCROLLBAR */
+.register-right::-webkit-scrollbar{
+    width:6px;
+}
+.register-right::-webkit-scrollbar-thumb{
+    background:#0b5d3b;
+    border-radius:10px;
+}
+
+/* INPUT */
+.input-box{
+    margin-bottom:16px;
+}
+
+.input-box label{
+    font-size:13px;
+    font-weight:500;
+}
+
+.input-box input{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-bottom:2px solid #ccc;
+    outline:none;
+    font-size:14px;
+}
+
+.input-box input:focus{
+    border-bottom:2px solid #0b5d3b;
+}
+
+/* PASSWORD TOGGLE */
+.toggle-pass{
+    float:right;
+    font-size:12px;
+    cursor:pointer;
+    color:#0b5d3b;
+}
+
+/* BUTTON */
+.register-btn{
+    width:100%;
+    padding:14px;
+    background:#0b5d3b;
+    border:none;
+    color:#fff;
+    font-size:15px;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.register-btn:hover{
+    background:#094c31;
+}
+
+.error{
+    color:red;
+    font-size:12px;
+    margin-bottom:10px;
+}
+
+.bottom-text{
+    margin-top:15px;
+    text-align:center;
+    font-size:14px;
+}
+
+.bottom-text a{
+    color:#0b5d3b;
+    font-weight:600;
+    text-decoration:none;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .register-card{
+        flex-direction:column;
+        width:95%;
+        height:auto;
+    }
+    .register-left,
+    .register-right{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+    
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="nav-left">JK Pipe Industries</div>
+
+    <div class="nav-center">
+        <a href="JKIndustriesHomePG.html" >Home</a>
+        <a href="profilePahe.html">Products</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="nav-right">
+        <button class="nav-btn login-btn"><a href="login.html">Login</a></button>
+        <button class="nav-btn register-btn-nav"><a href="SecRegisterPag.html">Register</a></button>
+        <div class="profile"></div>
+    </div>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="page">
+<div class="register-card">
+
+    <!-- LEFT -->
+    <div class="register-left">
+        <div class="left-content">
+            <h2>Create Account</h2>
+            <p>Join JK Pipe Industries for agricultural solutions and services.</p>
+
+            <div class="left-image">
+                <img src="reg.png" alt="Farming Image">
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="register-right">
+        <form onsubmit="return validateForm()">
+
+            <div class="error" id="errorMsg"></div>
+
+            <div class="input-box">
+                <label>Full Name</label>
+                <input type="text" required>
+            </div>
+
+            <div class="input-box">
+                <label>Phone Number</label>
+                <input type="tel" required>
+            </div>
+
+            <div class="input-box">
+                <label>Email</label>
+                <input type="email" required>
+            </div>
+
+            <div class="input-box">
+                <label>Password <span class="toggle-pass" onclick="togglePassword('password')">Show</span></label>
+                <input type="password" id="password" required>
+            </div>
+
+            <div class="input-box">
+                <label>Confirm Password <span class="toggle-pass" onclick="togglePassword('confirmPassword')">Show</span></label>
+                <input type="password" id="confirmPassword" required>
+            </div>
+
+            <div class="input-box">
+                <label>State</label>
+                <input type="text" required>
+            </div>
+
+            <div class="input-box">
+                <label>District</label>
+                <input type="text" required>
+            </div>
+
+            <div class="input-box">
+                <label>Pincode</label>
+                <input type="text" required>
+            </div>
+
+            <div class="input-box">
+                <label>Full Address</label>
+                <input type="text" required>
+            </div>
+
+            <button class="register-btn">Register</button>
+        </form>
+
+        <div class="bottom-text">
+            Already have an account?
+            <a href="#">Login</a>
+        </div>
+    </div>
+
+</div>
+</div>
+
+<script>
+function togglePassword(id){
+    const input = document.getElementById(id);
+    input.type = input.type === "password" ? "text" : "password";
+}
+
+function validateForm(){
+    const p = document.getElementById("password").value;
+    const cp = document.getElementById("confirmPassword").value;
+    const err = document.getElementById("errorMsg");
+
+    if(p !== cp){
+        err.textContent = "Passwords do not match!";
+        return false;
+    }
+    alert("Registration Successful!");
+    return true;
+}
+</script>
+
+</body>
+</html>

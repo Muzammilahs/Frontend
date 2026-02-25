@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product | JK Pipe Industries</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:linear-gradient(135deg,#e6f4ea,#d4e9f7);
+}
+
+/* MAIN CARD CONTAINER */
+.floating-container{
+    width:95%;
+    max-width:1300px;
+    margin:40px auto;
+    background:#ffffff;
+    border-radius:18px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.2);
+    overflow:hidden;
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(90deg,#0b5d3b,#0f7a4f);
+    color:#fff;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+nav{
+    display:flex;
+    gap:30px;
+}
+
+nav a{
+    color:#fff;
+    text-decoration:none;
+    font-size:15px;
+    position:relative;
+}
+
+nav a::after{
+    content:"";
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#fff;
+    left:0;
+    bottom:-4px;
+    transition:0.3s;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+.header-buttons{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.login-btn, .register-btn{
+    padding:8px 18px;
+    border-radius:20px;
+    border:none;
+    cursor:pointer;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.login-btn{
+    background:transparent;
+    border:1px solid #fff;
+    color:#fff;
+}
+
+.login-btn:hover{
+    background:#fff;
+    color:#0b5d3b;
+}
+
+.register-btn{
+    background:#fff;
+    color:#0b5d3b;
+}
+
+.register-btn:hover{
+    background:#e6e6e6;
+}
+
+.profile-img{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #fff;
+}
+
+/* PRODUCT SECTION */
+.product-container{
+    padding:50px;
+}
+
+.product-main{
+    display:flex;
+    gap:60px;
+    align-items:center;
+}
+
+/* IMAGE STYLE */
+.product-images{
+    flex:1;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+.product-images img{
+    width:100%;
+    transition:0.5s;
+    border-radius:15px;
+}
+
+.product-images:hover img{
+    transform:scale(1.08);
+}
+
+/* PRODUCT INFO */
+.product-info{
+    flex:1.2;
+}
+
+.product-title{
+    font-size:30px;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.product-price{
+    font-size:26px;
+    font-weight:600;
+    color:#0f7a4f;
+    margin-bottom:15px;
+}
+
+.product-desc{
+    font-size:16px;
+    line-height:1.7;
+    color:#555;
+    margin-bottom:25px;
+}
+
+.product-options label{
+    font-weight:500;
+}
+
+.product-options select{
+    margin-top:8px;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+.qty-box{
+    margin-top:20px;
+    margin-bottom:25px;
+}
+
+.qty-box input{
+    width:70px;
+    padding:8px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+/* BUTTONS */
+.action-btn{
+    padding:14px 28px;
+    font-size:15px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin-right:15px;
+    transition:0.3s;
+    font-weight:600;
+}
+
+.add-cart{
+    background:#0080ff;
+    color:#fff;
+    box-shadow:0 10px 20px rgba(0,128,255,0.3);
+}
+
+.buy-now{
+    background:#ff6f00;
+    color:#fff;
+    box-shadow:0 10px 20px rgba(255,111,0,0.3);
+}
+
+.action-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* PRODUCT DETAILS CARD */
+.product-details{
+    margin-top:50px;
+    padding:30px;
+    background:#f9f9f9;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.product-details h3{
+    margin-bottom:20px;
+    font-size:22px;
+}
+
+.product-details p{
+    margin-bottom:10px;
+    color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="floating-container">
+
+<header>
+    <div class="logo">JK Pipe Industries</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Products</a>
+        <a href="#">Applications</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <div class="header-buttons">
+        <button class="login-btn">Login</button>
+        <button class="register-btn">Register</button>
+        <img src="https://randomuser.me/api/portraits/men/75.jpg" class="profile-img">
+    </div>
+</header>
+
+<div class="product-container">
+
+    <div class="product-main">
+
+        <div class="product-images">
+            <img src="https://images.unsplash.com/photo-1581090700227-1e37b190418e">
+        </div>
+
+        <div class="product-info">
+            <div class="product-title">HDPE Industrial Pipe | High Strength Durable</div>
+            <div class="product-price">₹1,499.00</div>
+
+            <div class="product-desc">
+                Premium HDPE pipe ideal for agriculture irrigation, water supply and industrial fluid systems.
+                Corrosion resistant and long lasting.
+            </div>
+
+            <div class="product-options">
+                <label>Select Size:</label><br>
+                <select id="size">
+                    <option>4 inch</option>
+                    <option>6 inch</option>
+                    <option>8 inch</option>
+                </select>
+            </div>
+
+            <div class="qty-box">
+                <label>Quantity:</label><br>
+                <input type="number" value="1" min="1" id="qty">
+            </div>
+
+            <button class="action-btn add-cart" onclick="addToCart()">Add to Cart</button>
+            <button class="action-btn buy-now" onclick="buyNow()">Buy Now</button>
+        </div>
+
+    </div>
+
+    <div class="product-details">
+        <h3>Product Details</h3>
+        <p><strong>Material:</strong> HDPE (High Density Polyethylene)</p>
+        <p><strong>Length:</strong> 6 meter / piece</p>
+        <p><strong>Usage:</strong> Irrigation / Water Supply / Industrial</p>
+        <p><strong>Features:</strong> Flexible, High Pressure Resistance, UV Stabilized</p>
+    </div>
+
+</div>
+
+</div>
+
+<script>
+function addToCart(){
+    const qty = document.getElementById("qty").value;
+    const size = document.getElementById("size").value;
+    alert("Added to Cart\nSize: "+size+"\nQty: "+qty);
+}
+
+function buyNow(){
+    const qty = document.getElementById("qty").value;
+    const size = document.getElementById("size").value;
+    alert("Proceed to Buy\nSize: "+size+"\nQty: "+qty);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JK Pipe - Customer Login</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI, Arial, sans-serif}
+.navbar{position:fixed;top:0;left:0;right:0;background:#0b5d3b;color:white;display:flex;justify-content:space-between;align-items:center;padding:14px 30px;z-index:1000;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+.navbar-brand{font-size:20px;font-weight:bold;text-decoration:none;color:white}
+.navbar-nav{display:flex;gap:24px;align-items:center}
+.navbar-nav a{color:white;text-decoration:none;font-size:14px;cursor:pointer;transition:opacity 0.3s}
+.navbar-nav a:hover{opacity:0.8}
+.btn-nav{background:white;color:#0b5d3b;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600;text-decoration:none;display:inline-block}
+body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(180deg,#081824 0%, #0b2a1f 60%);color:#fff;padding:12px;margin-top:60px}
+.card{width:420px;background:white;padding:40px;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,0.3);text-align:center;color:#0b5d3b}
+.card h2{margin:0 0 8px 0;font-size:26px}
+.card p{margin:0 0 20px 0;font-size:14px;color:#666}
+.input-group{margin-bottom:16px;text-align:left}
+.input-group label{font-size:13px;color:#0b5d3b;font-weight:600}
+.input-group input{width:100%;padding:11px;margin-top:6px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+.input-group input:focus{border-color:#0b5d3b;outline:none}
+button{width:100%;padding:12px;background:#0b5d3b;color:white;border:none;border-radius:8px;font-size:15px;cursor:pointer;font-weight:600;margin-top:12px}
+button:hover{background:#0f7c50}
+button:disabled{background:#ccc;cursor:not-allowed}
+.extra{margin-top:18px;font-size:13px}
+.extra a{color:#0b5d3b;text-decoration:none;font-weight:600}
+.error{color:red;font-size:12px;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+<nav class="navbar">
+    <a href="JKIndustriesHomePG.html" class="navbar-brand">JK Pipe Industries</a>
+    <div class="navbar-nav">
+        <a href="JKIndustriesHomePG.html">Home</a>
+        <a href="Products.html">Products</a>
+        <a href="RegisterPage.html" class="btn-nav">Register</a>
+    </div>
+</nav>
+<div class="card">
+    <h2>Welcome Back</h2>
+    <p>Sign in to your JK Pipe account</p>
+    <form id="loginForm">
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="emailInput" placeholder="Enter your email" required>
+        </div>
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="passwordInput" placeholder="Enter your password" required>
+        </div>
+        <div class="error" id="errorMsg">Invalid email or password</div>
+        <button type="submit" id="submitBtn">Sign In</button>
+        <div class="extra">New customer? <a href="RegisterPage.html">Create Account</a> | <a href="login_dealer.html">Dealer Login</a></div>
+    </form>
+</div>
+
+<script>
+const API_BASE_URL = 'http://localhost:5000/api';
+
+// Admin credentials - hardcoded for easy access
+const ADMIN_EMAIL = 'admin@jkpipe.com';
+const ADMIN_PASSWORD = 'admin123';
+
+document.getElementById('loginForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    
+    const email = (document.getElementById('emailInput').value || '').trim();
+    const password = document.getElementById('passwordInput').value;
+    const submitBtn = document.getElementById('submitBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    
+    if (!email || !password) {
+        errorMsg.textContent = 'Please enter email and password';
+        errorMsg.style.display = 'block';
+        return;
+    }
+    
+    // Show loading
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Signing in...';
+    errorMsg.style.display = 'none';
+    
+    // FIRST: Check if admin credentials match (before any API call)
+    if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+        localStorage.setItem('jk_logged_in', '1');
+        localStorage.setItem('jk_user_email', email);
+        localStorage.setItem('jk_user_name', 'Administrator');
+        localStorage.setItem('jk_user_role', 'admin');
+        location.href = 'admin.html';
+        return;
+    }
+    
+    try {
+        // Try backend API login
+        const response = await fetch(`${API_BASE_URL}/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        });
+        
+        const data = await response.json();
+        
+        if (!response.ok) {
+            throw new Error(data.message || 'Login failed');
+        }
+        
+        // Check if user is admin from backend response
+        const isAdmin = data.user.isAdmin === true || data.user.role === 'admin';
+        
+        // Store auth data
+        if (data.token) {
+            localStorage.setItem('jk_auth_token', data.token);
+        }
+        localStorage.setItem('jk_logged_in', '1');
+        localStorage.setItem('jk_user_email', data.user.email);
+        localStorage.setItem('jk_user_name', data.user.name || email.split('@')[0]);
+        localStorage.setItem('jk_user_role', isAdmin ? 'admin' : (data.user.role || 'individual'));
+        
+        // Redirect based on role
+        if (isAdmin) {
+            location.href = 'admin.html';
+        } else {
+            const nextPage = new URLSearchParams(location.search).get('next') || 'Products.html';
+            location.href = nextPage;
+        }
+        
+    } catch (err) {
+        console.error('Login error:', err);
+        
+        // Fallback: Check local storage for demo users
+        let users = JSON.parse(localStorage.getItem('jk_users') || '[]');
+        let user = users.find(x => x.email === email);
+        
+        if (user && user.password === password) {
+            localStorage.setItem('jk_logged_in', '1');
+            localStorage.setItem('jk_user_email', email);
+            localStorage.setItem('jk_user_name', user.name);
+            localStorage.setItem('jk_user_role', user.role || 'individual');
+            
+            if (user.role === 'admin') {
+                location.href = 'admin.html';
+            } else {
+                const nextPage = new URLSearchParams(location.search).get('next') || 'Products.html';
+                location.href = nextPage;
+            }
+        } else {
+            errorMsg.textContent = 'Invalid email or password';
+            errorMsg.style.display = 'block';
+        }
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Sign In';
+    }
+});
+</script>
+</body>
+</html>

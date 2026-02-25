@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JK Pipe Industries - Login</title>
+
+<style>
+/* Toast Notification System */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    padding: 14px 20px;
+    border-radius: 10px;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    transform: translateX(120%);
+    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    min-width: 250px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toast.show {
+    transform: translateX(0);
+}
+
+.toast.success { background: linear-gradient(135deg, #10b981, #059669); }
+.toast.error { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.toast.info { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.toast.warning { background: linear-gradient(135deg, #f59e0b, #d97706); }
+
+.toast-icon {
+    font-size: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6")
+                no-repeat center center / cover;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated background overlay */
+body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(11, 93, 59, 0.7), rgba(26, 140, 90, 0.5));
+    backdrop-filter: blur(3px);
+}
+
+/* LOGIN CARD - Glassmorphism */
+.card {
+    width: 380px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    animation: cardFadeIn 0.6s ease-out;
+}
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #0b5d3b, #1a8c5a, #0b5d3b);
+    border-radius: 20px 20px 0 0;
+}
+
+.card h2 {
+    margin-bottom: 10px;
+    color: #0b5d3b;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.card .subtitle {
+    color: #666;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+    position: relative;
+}
+
+.input-group label {
+    font-size: 13px;
+    color: #444;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-top: 5px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #f9fafb;
+}
+
+.input-group input:focus {
+    border-color: #0b5d3b;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(11, 93, 59, 0.1);
+}
+
+.input-group input::placeholder {
+    color: #9ca3af;
+}
+
+/* Animated input icon */
+.input-group::before {
+    content: '';
+    position: absolute;
+    right: 14px;
+    top: 38px;
+    width: 18px;
+    height: 18px;
+    opacity: 0.4;
+    transition: opacity 0.3s;
+}
+
+.input-group:focus-within::before {
+    opacity: 0.8;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #0b5d3b, #15803d);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(11, 93, 59, 0.35);
+    background: linear-gradient(135deg, #15803d, #0b5d3b);
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button.loading {
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+button.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin: -10px 0 0 -10px;
+    border: 2px solid white;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.extra {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #666;
+}
+
+.extra a {
+    color: #0b5d3b;
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s;
+}
+
+.extra a:hover {
+    color: #15803d;
+    text-decoration: underline;
+}
+
+/* Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e5e7eb;
+}
+
+.divider span {
+    padding: 0 15px;
+}
+
+/* Back home link */
+.back-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #666;
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.back-link:hover {
+    color: #0b5d3b;
+}
+
+/* Focus ring animation */
+@keyframes focusRing {
+    0% { box-shadow: 0 0 0 0 rgba(11, 93, 59, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(11, 93, 59, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(11, 93, 59, 0); }
+}
+</style>
+</head>
+<body>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="card">
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Login to JK Pipe Industries</p>
+
+    <form id="loginForm">
+        <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" id="emailInput" placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="passwordInput" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" id="loginBtn">Login</button>
+
+        <div class="extra">
+            Don't have an account? <a href="RegisterPage.html">Create Account</a>
+        </div>
+        
+        <div class="divider">
+            <span>or</span>
+        </div>
+        
+        <a href="JKIndustriesHomePG.html" class="back-link">← Back to Home</a>
+    </form>
+</div>
+
+<script>
+// Toast Notification System
+function showToast(message, type = 'info', duration = 3000) {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    
+    const icons = {
+        success: '✓',
+        error: '✕',
+        info: 'ℹ',
+        warning: '⚠'
+    };
+    
+    toast.innerHTML = `
+        <span class="toast-icon">${icons[type]}</span>
+        <span>${message}</span>
+    `;
+    
+    container.appendChild(toast);
+    
+    // Trigger animation
+    setTimeout(() => toast.classList.add('show'), 10);
+    
+    // Remove after duration
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 400);
+    }, duration);
+}
+
+// Add loading state to button
+function setButtonLoading(loading) {
+    const btn = document.getElementById('loginBtn');
+    if (loading) {
+        btn.classList.add('loading');
+        btn.textContent = 'Logging in...';
+    } else {
+        btn.classList.remove('loading');
+        btn.textContent = 'Login';
+    }
+}
+
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    var email = (document.getElementById('emailInput').value || '').trim();
+    var password = document.getElementById('passwordInput').value;
+    
+    if (!email || !password) {
+        showToast('Please enter email and password', 'warning');
+        return;
+    }
+    
+    setButtonLoading(true);
+    
+    // Check if admin credentials
+    if (email === 'admin@jkpipe.com' && password === 'admin123') {
+        localStorage.setItem('jk_logged_in', '1');
+        localStorage.setItem('jk_user_email', email);
+        localStorage.setItem('jk_user_name', 'Administrator');
+        localStorage.setItem('jk_user_role', 'admin');
+        showToast('Welcome, Administrator!', 'success');
+        setTimeout(() => location.href = 'admin.html', 800);
+        return;
+    }
+    
+    // Try backend API login
+    try {
+        const response = await fetch('http://localhost:5000/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        });
+        
+        const data = await response.json();
+        
+        if (!response.ok) {
+            throw new Error(data.message || 'Login failed');
+        }
+        
+        // Store auth data
+        localStorage.setItem('jk_auth_token', data.token);
+        localStorage.setItem('jk_logged_in', '1');
+        localStorage.setItem('jk_user_email', data.user.email);
+        localStorage.setItem('jk_user_name', data.user.name);
+        localStorage.setItem('jk_user_role', data.user.role || 'individual');
+        
+        showToast('Login successful! Redirecting...', 'success');
+        
+        // Redirect based on role
+        setTimeout(() => {
+            var nextPage = new URLSearchParams(location.search).get('next');
+            if (nextPage) {
+                location.href = nextPage;
+            } else if (data.user.role === 'admin') {
+                location.href = 'admin.html';
+            } else {
+                location.href = 'Products.html';
+            }
+        }, 1000);
+        
+    } catch (err) {
+        console.error('Login error:', err);
+        
+        // Fallback: Demo login
+        localStorage.setItem('jk_logged_in', '1');
+        localStorage.setItem('jk_user_email', email);
+        
+        // Check if email is approved as dealer
+        var approvedDealers = JSON.parse(localStorage.getItem('jk_approved_dealers') || '[]');
+        var role = approvedDealers.includes(email) ? 'dealer' : 'individual';
+        localStorage.setItem('jk_user_role', role);
+        
+        showToast('Login successful! (Demo Mode)', 'success');
+        
+        setTimeout(() => {
+            var returnTo = new URLSearchParams(location.search).get('next') || 'Products.html';
+            location.href = returnTo;
+        }, 1000);
+    } finally {
+        setButtonLoading(false);
+    }
+});
+</script>
+
+</body>
+</html>

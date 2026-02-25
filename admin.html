@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JK Pipe Industries - Admin Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #1a1a2e;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 30px;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #00d4ff;
+}
+
+.navbar-nav {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
+.navbar-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.3s;
+    padding: 8px 16px;
+    border-radius: 6px;
+}
+
+.navbar-nav a:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.btn-logout {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-logout:hover {
+    background: #c0392b;
+}
+
+body {
+    background: #f5f7fa;
+    padding-top: 70px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+/* Stats Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.stat-card .value {
+    font-size: 32px;
+    font-weight: bold;
+    color: #1a1a2e;
+}
+
+.stat-card .value.success { color: #27ae60; }
+.stat-card .value.warning { color: #f39c12; }
+.stat-card .value.info { color: #3498db; }
+
+/* Sections */
+.section {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 24px;
+}
+
+.section h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #1a1a2e;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 12px;
+}
+
+/* Table Styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+th {
+    background: #f8f9fa;
+    font-weight: 600;
+    color: #555;
+}
+
+tr:hover {
+    background: #f8f9fa;
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-badge.pending { background: #fff3cd; color: #856404; }
+.status-badge.approved { background: #d4edda; color: #155724; }
+.status-badge.rejected { background: #f8d7da; color: #721c24; }
+
+/* Buttons */
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.btn-approve {
+    background: linear-gradient(135deg, #27ae60, #219151);
+    color: white;
+}
+
+.btn-approve:hover {
+    background: #219a52;
+}
+
+.btn-reject {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-reject:hover {
+    background: #c0392b;
+}
+
+.btn-view {
+    background: #3498db;
+    color: white;
+}
+
+.btn-view:hover {
+    background: #2980b9;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    background: #f0f0f0;
+    padding: 4px;
+    border-radius: 8px;
+    width: fit-content;
+}
+
+.tab {
+    padding: 10px 24px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.tab.active {
+    background: white;
+    color: #1a1a2e;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+/* Login Form */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding-top: 0;
+}
+
+.login-card {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    width: 400px;
+    text-align: center;
+}
+
+.login-card h2 {
+    margin-bottom: 8px;
+    color: #1a1a2e;
+}
+
+.login-card p {
+    color: #666;
+    margin-bottom: 24px;
+}
+
+.login-card button {
+    width: 100%;
+    padding: 12px;
+    background: #1a1a2e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-card button:hover {
+    background: #2d2d44;
+}
+
+.login-card button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+/* No Data Message */
+.no-data {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+}
+
+/* Search Box */
+.search-box {
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    width: 300px;
+    padding: 10px 16px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Action buttons in table */
+.action-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.action-btns button {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+</style>
+</head>
+<body>
+
+<!-- Login Form (shown if not admin) -->
+<div id="loginSection" class="login-container" style="display: none;">
+    <div class="login-card">
+        <h2>Admin Login</h2>
+        <p>Enter admin credentials to access the dashboard</p>
+        <form id="adminLoginForm">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="adminEmail" placeholder="admin@jkpipe.com" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="adminPassword" placeholder="Enter password" required>
+            </div>
+            <button type="submit" id="loginBtn">Login</button>
+        </form>
+        <p style="margin-top: 16px; font-size: 12px;">
+            <a href="login_individual.html">Login as Customer</a> | 
+            <a href="JKIndustriesHomePG.html">Back to Home</a>
+        </p>
+    </div>
+</div>
+
+<!-- Admin Dashboard (shown if admin) -->
+<div id="dashboardSection" style="display: none;">
+    <nav class="navbar">
+        <a href="JKIndustriesHomePG.html" class="navbar-brand">JK Pipe Industries - Admin</a>
+        <div class="navbar-nav">
+            <a href="JKIndustriesHomePG.html">Home</a>
+            <a href="Products.html">Products</a>
+            <span id="adminName" style="color: #00d4ff;"></span>
+            <button class="btn-logout" onclick="adminLogout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <div class="value" id="totalUsers">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Dealer Requests</h3>
+                <div class="value warning" id="pendingRequests">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Orders</h3>
+                <div class="value info" id="totalOrders">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Active Dealers</h3>
+                <div class="value success" id="totalDealers">0</div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-tab="users">Users</button>
+            <button class="tab" data-tab="dealers">Dealer Requests</button>
+            <button class="tab" data-tab="orders">Orders</button>
+            <button class="tab" data-tab="products">Products</button>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="usersTab" class="tab-content active">
+            <div class="section">
+                <h2>User Management</h2>
+                <div class="search-box">
+                    <input type="text" id="userSearch" placeholder="Search users by name or email...">
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Registered Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTable">
+                        <!-- Users will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Dealer Requests Tab -->
+        <div id="dealersTab" class="tab-content">
+            <div class="section">
+                <h2>Dealer Approval Requests</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Request ID</th>
+                            <th>Company Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dealerRequestsTable">
+                        <!-- Requests will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="ordersTab" class="tab-content">
+            <div class="section">
+                <h2>Order Management</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTable">
+                        <!-- Orders will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Products Tab -->
+        <div id="productsTab" class="tab-content">
+            <div class="section">
+                <h2>Product Management</h2>
+                <button class="btn btn-view" onclick="showAddProductForm()" style="margin-bottom: 16px;">+ Add Product</button>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Dealer Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTable">
+                        <!-- Products will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// API Base URL
+const API_BASE_URL = 'http://localhost:5000/api';
+
+// Check if user is admin
+function checkAdminAuth() {
+    const isLoggedIn = localStorage.getItem('jk_logged_in') === '1';
+    const role = localStorage.getItem('jk_user_role');
+    
+    if (isLoggedIn && role === 'admin') {
+        document.getElementById('loginSection').style.display = 'none';
+        document.getElementById('dashboardSection').style.display = 'block';
+        loadDashboard();
+    } else {
+        document.getElementById('loginSection').style.display = 'flex';
+        document.getElementById('dashboardSection').style.display = 'none';
+    }
+}
+
+// Admin Login (for direct admin login)
+document.getElementById('adminLoginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const email = document.getElementById('adminEmail').value.trim();
+    const password = document.getElementById('adminPassword').value;
+    const loginBtn = document.getElementById('loginBtn');
+    
+    loginBtn.disabled = true;
+    loginBtn.textContent = 'Logging in...';
+    
+    try {
+        // Try backend API
+        const response = await fetch(`${API_BASE_URL}/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        });
+        
+        const data = await response.json();
+        
+        if (data.user && data.user.isAdmin) {
+            localStorage.setItem('jk_logged_in', '1');
+            localStorage.setItem('jk_user_email', email);
+            localStorage.setItem('jk_user_name', data.user.name || 'Administrator');
+            localStorage.setItem('jk_user_role', 'admin');
+            localStorage.setItem('jk_auth_token', data.token);
+            
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('dashboardSection').style.display = 'block';
+            loadDashboard();
+        } else {
+            alert('Invalid admin credentials');
+        }
+    } catch (err) {
+        // Fallback: Check local admin credentials
+        const storedAdminEmail = localStorage.getItem('jk_admin_email');
+        const storedAdminPassword = localStorage.getItem('jk_admin_password');
+        
+        // Default admin credentials
+        const defaultAdminEmail = 'admin@jkpipe.com';
+        const defaultAdminPassword = 'admin123';
+        
+        if ((email === storedAdminEmail && password === storedAdminPassword) ||
+            (email === defaultAdminEmail && password === defaultAdminPassword)) {
+            
+            localStorage.setItem('jk_logged_in', '1');
+            localStorage.setItem('jk_user_email', email);
+            localStorage.setItem('jk_user_name', 'Administrator');
+            localStorage.setItem('jk_user_role', 'admin');
+            
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('dashboardSection').style.display = 'block';
+            loadDashboard();
+        } else {
+            alert('Invalid admin credentials');
+        }
+    } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Login';
+    }
+});
+
+// Admin Logout
+function adminLogout() {
+    localStorage.removeItem('jk_logged_in');
+    localStorage.removeItem('jk_user_email');
+    localStorage.removeItem('jk_user_name');
+    localStorage.removeItem('jk_user_role');
+    localStorage.removeItem('jk_auth_token');
+    
+    location.href = 'JKIndustriesHomePG.html';
+}
+
+// Load Dashboard Data
+async function loadDashboard() {
+    const adminName = localStorage.getItem('jk_user_name') || 'Administrator';
+    document.getElementById('adminName').textContent = '👤 ' + adminName;
+    
+    loadUsers();
+    loadDealerRequests();
+    loadOrders();
+    loadProducts();
+    updateStats();
+}
+
+// Update Statistics
+async function updateStats() {
+    // Get users count
+    const users = JSON.parse(localStorage.getItem('jk_users') || '[]');
+    const dealers = users.filter(u => u.role === 'dealer').length;
+    
+    // Get dealer requests
+    const requests = JSON.parse(localStorage.getItem('jk_dealer_requests') || '[]');
+    const pending = requests.filter(r => r.status === 'pending').length;
+    
+    // Get orders
+    const orders = JSON.parse(localStorage.getItem('jk_orders') || '[]');
+    
+    document.getElementById('totalUsers').textContent = users.length;
+    document.getElementById('pendingRequests').textContent = pending;
+    document.getElementById('totalOrders').textContent = orders.length;
+    document.getElementById('totalDealers').textContent = dealers;
+}
+
+// Load Users
+function loadUsers() {
+    const users = JSON.parse(localStorage.getItem('jk_users') || '[]');
+    const tbody = document.getElementById('usersTable');
+    
+    if (users.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="no-data">No users found. Users will appear here after registration.</td></tr>';
+        return;
+    }
+    
+    tbody.innerHTML = users.map(user => `
+        <tr>
+            <td>${user.name || 'N/A'}</td>
+            <td>${user.email}</td>
+            <td><span class="status-badge ${user.role === 'dealer' ? 'approved' : 'pending'}">${user.role || 'individual'}</span></td>
+            <td>${user.registeredDate || new Date().toLocaleDateString()}</td>
+            <td>
+                <div class="action-btns">
+                    <button class="btn btn-view" onclick="viewUser('${user.email}')">View</button>
+                    ${user.role !== 'admin' ? `<button class="btn btn-approve" onclick="makeDealer('${user.email}')">Make Dealer</button>` : ''}
+                </div>
+            </td>
+        </tr>
+    `).join('');
+}
+
+// Load Dealer Requests
+function loadDealerRequests() {
+    const requests = JSON.parse(localStorage.getItem('jk_dealer_requests') || '[]');
+    const tbody = document.getElementById('dealerRequestsTable');
+    
+    if (requests.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="no-data">No dealer requests found.</td></tr>';
+        return;
+    }
+    
+    tbody.innerHTML = requests.map(req => `
+        <tr>
+            <td>${req.id}</td>
+            <td>${req.companyName || 'N/A'}</td>
+            <td>${req.email}</td>
+            <td>${req.phone || 'N/A'}</td>
+            <td>${req.date || 'N/A'}</td>
+            <td><span class="status-badge ${req.status}">${req.status}</span></td>
+            <td>
+                <div class="action-btns">
+                    ${req.status === 'pending' ? `
+                        <button class="btn btn-approve" onclick="approveDealer('${req.id}')">Approve</button>
+                        <button class="btn btn-reject" onclick="rejectDealer('${req.id}')">Reject</button>
+                    ` : ''}
+                    <button class="btn btn-view" onclick="viewRequest('${req.id}')">View</button>
+                </div>
+            </td>
+        </tr>
+    `).join('');
+}
+
+// Load Orders
+function loadOrders() {
+    const orders = JSON.parse(localStorage.getItem('jk_orders') || '[]');
+    const tbody = document.getElementById('ordersTable');
+    
+    if (orders.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="no-data">No orders found.</td></tr>';
+        return;
+    }
+    
+    tbody.innerHTML = orders.map(order => `
+        <tr>
+            <td>${order.id || 'N/A'}</td>
+            <td>${order.email || 'N/A'}</td>
+            <td>${order.items?.length || 0} items</td>
+            <td>$${order.total?.toFixed(2) || '0.00'}</td>
+            <td>${order.date || 'N/A'}</td>
+            <td><span class="status-badge pending">${order.status || 'Processing'}</span></td>
+            <td>
+                <div class="action-btns">
+                    <button class="btn btn-view" onclick="viewOrder('${order.id}')">View</button>
+                </div>
+            </td>
+        </tr>
+    `).join('');
+}
+
+// Load Products
+function loadProducts() {
+    const products = JSON.parse(localStorage.getItem('jk_products') || '[]');
+    const tbody = document.getElementById('productsTable');
+    
+    // Default products if none stored
+    const defaultProducts = [
+        { name: 'HDPE Pipes', category: 'pipes', price: 12.00, dealerPrice: 9.00 },
+        { name: 'Agricultural Irrigation', category: 'irrigation', price: 15.00, dealerPrice: 12.00 },
+        { name: 'Pipe Fittings', category: 'fittings', price: 5.00, dealerPrice: 4.00 },
+        { name: 'Accessories', category: 'accessories', price: 8.00, dealerPrice: 6.00 }
+    ];
+    
+    const displayProducts = products.length > 0 ? products : defaultProducts;
+    
+    tbody.innerHTML = displayProducts.map((product, index) => `
+        <tr>
+            <td>${product.name}</td>
+            <td>${product.category}</td>
+            <td>$${product.price?.toFixed(2) || '0.00'}</td>
+            <td>$${product.dealerPrice?.toFixed(2) || '0.00'}</td>
+            <td>
+                <div class="action-btns">
+                    <button class="btn btn-view" onclick="editProduct(${index})">Edit</button>
+                </div>
+            </td>
+        </tr>
+    `).join('');
+}
+
+// Approve Dealer Request
+function approveDealer(requestId) {
+    const requests = JSON.parse(localStorage.getItem('jk_dealer_requests') || '[]');
+    const request = requests.find(r => r.id === requestId);
+    
+    if (request) {
+        request.status = 'approved';
+        localStorage.setItem('jk_dealer_requests', JSON.stringify(requests));
+        
+        // Update user role
+        const users = JSON.parse(localStorage.getItem('jk_users') || '[]');
+        const userIndex = users.findIndex(u => u.email === request.email);
+        
+        if (userIndex >= 0) {
+            users[userIndex].role = 'dealer';
+        } else {
+            users.push({ email: request.email, role: 'dealer', name: request.companyName });
+        }
+        
+        // Add to approved dealers
+        let approvedDealers = JSON.parse(localStorage.getItem('jk_approved_dealers') || '[]');
+        if (!approvedDealers.includes(request.email)) {
+            approvedDealers.push(request.email);
+            localStorage.setItem('jk_approved_dealers', JSON.stringify(approvedDealers));
+        }
+        
+        localStorage.setItem('jk_users', JSON.stringify(users));
+        
+        alert('Dealer approved successfully!');
+        loadDealerRequests();
+        loadUsers();
+        updateStats();
+    }
+}
+
+// Reject Dealer Request
+function rejectDealer(requestId) {
+    const requests = JSON.parse(localStorage.getItem('jk_dealer_requests') || '[]');
+    const request = requests.find(r => r.id === requestId);
+    
+    if (request) {
+        request.status = 'rejected';
+        localStorage.setItem('jk_dealer_requests', JSON.stringify(requests));
+        alert('Dealer request rejected.');
+        loadDealerRequests();
+        updateStats();
+    }
+}
+
+// Make User a Dealer
+function makeDealer(email) {
+    const users = JSON.parse(localStorage.getItem('jk_users') || '[]');
+    const userIndex = users.findIndex(u => u.email === email);
+    
+    if (userIndex >= 0) {
+        users[userIndex].role = 'dealer';
+        localStorage.setItem('jk_users', JSON.stringify(users));
+        
+        // Add to approved dealers
+        let approvedDealers = JSON.parse(localStorage.getItem('jk_approved_dealers') || '[]');
+        if (!approvedDealers.includes(email)) {
+            approvedDealers.push(email);
+            localStorage.setItem('jk_approved_dealers', JSON.stringify(approvedDealers));
+        }
+        
+        alert('User upgraded to dealer!');
+        loadUsers();
+        updateStats();
+    }
+}
+
+// View functions (placeholder)
+function viewUser(email) {
+    alert('View user: ' + email);
+}
+
+function viewRequest(id) {
+    alert('View request: ' + id);
+}
+
+function viewOrder(id) {
+    alert('View order: ' + id);
+}
+
+function editProduct(index) {
+    alert('Edit product at index: ' + index);
+}
+
+function showAddProductForm() {
+    alert('Add product form coming soon!');
+}
+
+// Tab switching
+document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+        const tabId = this.dataset.tab;
+        
+        // Update active tab
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        
+        // Show corresponding content
+        document.querySelectorAll('.tab-content').forEach(content => {
+            content.classList.remove('active');
+        });
+        document.getElementById(tabId + 'Tab').classList.add('active');
+    });
+});
+
+// Search functionality
+document.getElementById('userSearch').addEventListener('input', function(e) {
+    const search = e.target.value.toLowerCase();
+    const users = JSON.parse(localStorage.getItem('jk_users') || '[]');
+    const filtered = users.filter(u => 
+        u.name?.toLowerCase().includes(search) || 
+        u.email.toLowerCase().includes(search)
+    );
+    
+    const tbody = document.getElementById('usersTable');
+    if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="no-data">No users found</td></tr>';
+    } else {
+        tbody.innerHTML = filtered.map(user => `
+            <tr>
+                <td>${user.name || 'N/A'}</td>
+                <td>${user.email}</td>
+                <td><span class="status-badge ${user.role === 'dealer' ? 'approved' : 'pending'}">${user.role || 'individual'}</span></td>
+                <td>${user.registeredDate || new Date().toLocaleDateString()}</td>
+                <td>
+                    <div class="action-btns">
+                        <button class="btn btn-view" onclick="viewUser('${user.email}')">View</button>
+                        ${user.role !== 'admin' ? `<button class="btn btn-approve" onclick="makeDealer('${user.email}')">Make Dealer</button>` : ''}
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+    }
+});
+
+// Initialize
+checkAdminAuth();
+</script>
+
+</body>
+</html>
